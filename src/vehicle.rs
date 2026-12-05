@@ -26,8 +26,8 @@ fn lane(dx: f32, dy: f32) -> f32 {
 pub struct Car {
     pub x: f32,
     pub y: f32,
-    dx: f32,
-    dy: f32,
+    pub(crate) dx: f32,
+    pub(crate) dy: f32,
     pub origin: usize,
     turn: i32,
     turned: bool,
@@ -46,15 +46,15 @@ impl Car {
         Car { x, y, dx, dy, origin, turn, turned: turn == 0, next, target: lane(next.0, next.1) }
     }
 
-    fn pos(&self) -> f32 {
+    pub(crate) fn pos(&self) -> f32 {
         self.x * self.dx + self.y * self.dy
     }
 
-    fn front(&self) -> f32 {
+    pub(crate) fn front(&self) -> f32 {
         self.pos() + LEN / 2.0
     }
 
-    fn stop_line(&self) -> f32 {
+    pub(crate) fn stop_line(&self) -> f32 {
         if self.dx + self.dy > 0.0 {
             350.0
         } else {
@@ -70,30 +70,17 @@ impl Car {
         }
     }
 
-    pub fn waiting(&self) -> bool {
-        self.front() <= self.stop_line() + 0.01
-    }
-
     pub fn in_box(&self) -> bool {
         let (w, h) = self.size();
         self.x - w / 2.0 < 450.0 && self.x + w / 2.0 > 350.0 && self.y - h / 2.0 < 450.0 && self.y + h / 2.0 > 350.0
     }
 
-    pub fn gone(&self) -> bool {
-        self.x < -30.0 || self.x > 830.0 || self.y < -30.0 || self.y > 830.0
+    pub fn waiting(&self) -> bool {
+        self.front() <= self.stop_line() + 0.01
     }
 
-    pub fn blocked(&self, cars: &[Car], green: Option<usize>) -> bool {
-        let gap = self.stop_line() - self.front();
-        if green != Some(self.origin) && gap >= 0.0 && gap < SPEED {
-            return true;
-        }
-        let side = if self.dx != 0.0 { self.y } else { self.x };
-        cars.iter().any(|o| {
-            let o_side = if o.dx != 0.0 { o.y } else { o.x };
-            let d = o.pos() - self.pos();
-            o.dx == self.dx && o.dy == self.dy && (o_side - side).abs() < 1.0 && d > 0.0 && d < LEN + GAP
-        })
+    pub fn gone(&self) -> bool {
+        self.x < -30.0 || self.x > 830.0 || self.y < -30.0 || self.y > 830.0
     }
 
     pub fn step(&mut self) {
