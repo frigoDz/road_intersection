@@ -1,4 +1,4 @@
-use crate::vehicle::{Car, CAPACITY};
+use crate::vehicle::Car;
 
 pub struct TrafficLights {
     green: Option<usize>,
@@ -45,7 +45,5 @@ impl TrafficLights {
 }
 
 fn next_green(queue: &[usize; 4], last: usize) -> Option<usize> {
-    let mut order = (1..=4).map(|i| (last + i) % 4);
-    order.clone().find(|&origin| queue[origin] + 1 >= CAPACITY)
-        .or_else(|| order.find(|&origin| queue[origin] > 0))
+    (1..=4).map(|i| (last + i) % 4).find(|&origin| queue[origin] > 0)
 }

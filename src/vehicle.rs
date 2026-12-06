@@ -6,7 +6,6 @@ use sdl2::video::Window;
 pub const SPEED: f32 = 2.0;
 pub const LEN: f32 = 30.0;
 pub const GAP: f32 = 20.0;
-pub const CAPACITY: usize = 335 / (LEN as usize + GAP as usize);
 
 const SPAWN: [(f32, f32, f32, f32); 4] = [
     (425.0, 785.0, 0.0, -1.0),
