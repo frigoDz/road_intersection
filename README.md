@@ -23,12 +23,7 @@ One lane is green at a time and the next one only turns green once the intersect
 
 ## Usage
 
-- build and install SDL2:
+Run the project with:
 ```bash
-wget https://www.libsdl.org/release/SDL2-2.30.2.tar.gz && tar -xzf SDL2-2.30.2.tar.gz && cd SDL2-2.30.2 && ./configure --prefix=$HOME/local && make -j4 && make install
+cargo run
 ```
-
-- Run the project with: 
-```bash 
-PKG_CONFIG_PATH=$HOME/local/lib/pkgconfig LIBRARY_PATH=$HOME/local/lib LD_LIBRARY_PATH=$HOME/local/lib cargo run
-``` 
