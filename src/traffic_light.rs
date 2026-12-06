@@ -45,7 +45,7 @@ impl TrafficLights {
 }
 
 fn next_green(queue: &[usize; 4], last: usize) -> Option<usize> {
-    let order = (1..=4).map(|i| (last + i) % 4);
+    let mut order = (1..=4).map(|i| (last + i) % 4);
     order.clone().find(|&origin| queue[origin] + 1 >= CAPACITY)
         .or_else(|| order.find(|&origin| queue[origin] > 0))
 }
