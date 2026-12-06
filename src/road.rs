@@ -4,7 +4,6 @@ use sdl2::render::Canvas;
 use sdl2::video::Window;
 
 pub const WINDOW_SIZE: u32 = 800;
-pub const CENTER: i32 = 400;
 pub const ROAD_START: i32 = 350;
 pub const ROAD_WIDTH: u32 = 100;
 pub const LIGHTS: [(i32, i32, u32, u32); 4] = [
