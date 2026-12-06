@@ -1,7 +1,7 @@
 use crate::collision;
 use crate::road;
 use crate::traffic_light::TrafficLights;
-use crate::vehicle::{Car, GAP, LEN};
+use crate::vehicle::{Car, GAP, LEN, CAPACITY};
 use rand::Rng;
 use sdl2::event::Event;
 use sdl2::keyboard::Keycode;
@@ -10,6 +10,9 @@ use sdl2::rect::Rect;
 use std::time::Duration;
 
 fn spawn(cars: &mut Vec<Car>, origin: usize) {
+    if cars.iter().filter(|car| car.origin == origin && car.waiting()).count() >= CAPACITY {
+        return;
+    }
     let car = Car::new(origin, rand::thread_rng().gen_range(-1..=1));
     let free = cars.iter().all(|other| {
         other.origin != origin

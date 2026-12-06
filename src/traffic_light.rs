@@ -28,7 +28,9 @@ impl TrafficLights {
         self.timer += 1;
         match self.green {
             Some(green) => {
-                if self.timer >= 30 && (queue[green] == 0 || self.timer >= 300) {
+                let at_capacity = queue[green] >= CAPACITY;
+                let should_end = queue[green] == 0 || (!at_capacity && self.timer >= 30);
+                if self.timer >= 30 && (should_end || self.timer >= 300) {
                     self.last = green;
                     self.green = None;
                 }
@@ -45,7 +47,7 @@ impl TrafficLights {
 }
 
 fn next_green(queue: &[usize; 4], last: usize) -> Option<usize> {
-    let mut order = (1..=4).map(|i| (last + i) % 4);
-    order.clone().find(|&origin| queue[origin] + 1 >= CAPACITY)
-        .or_else(|| order.find(|&origin| queue[origin] > 0))
+    (1..=4)
+        .map(|i| (last + i) % 4)
+        .find(|&origin| queue[origin] > 0)
 }

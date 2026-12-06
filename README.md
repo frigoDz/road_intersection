@@ -19,7 +19,7 @@ Traffic simulation with SDL2.
  
 ## Traffic lights
  
-One lane is green at a time and the next one only turns green once the intersection is empty, so cars never collide. The next lane is picked round-robin, and a lane close to its capacity (`floor(lane_length / (vehicle_length + safety_gap))`) gets priority. Green lasts at most 5 seconds.
+One lane is green at a time and the next one only turns green once the intersection is empty, so cars never collide. Waiting lanes are served round-robin. A lane at capacity can keep its green longer to clear congestion, up to 5 seconds, so other lanes still get a turn.
 
 ## Usage
 
